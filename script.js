@@ -1,9 +1,9 @@
-// POST-HISTORY TAGLINES
 const taglines = [
   "Don't be sad that it's over, be glad that it happened.",
   "You may not like it, but this is what peak civilization looked like."
 ];
 
+// Random tagline on page refresh
 const taglineElement = document.getElementById("tagline");
 
 if (taglineElement) {
@@ -11,63 +11,63 @@ if (taglineElement) {
   taglineElement.textContent = taglines[randomIndex];
 }
 
-
-// VIDEO ARCHIVE
+// POST-HISTORY ARCHIVE
 const stories = [
   {
-    artist: "Neil Young",
     title: "Old Man",
+    artist: "Neil Young",
     videoId: "An2a1_Do_fc",
     recordingDate: "February 23, 1971",
     location: "BBC Television Theatre",
     city: "Shepherd's Bush, London, England",
     releaseDate: "1972",
-    description: "A live BBC television performance."
+    description: "A live BBC In Concert performance."
   }
 ];
 
-
-// DISPLAY VIDEOS
-const archive = document.getElementById("video-archive");
+// IMPORTANT: Your HTML uses id="archive"
+const archive = document.getElementById("archive");
 
 if (archive) {
   archive.innerHTML = stories.map(story => `
-    <article class="video-container">
+    <article class="story">
 
-      <iframe
-        src="https://www.youtube.com/embed/${story.videoId}"
-        title="${story.artist} - ${story.title}"
-        allowfullscreen>
-      </iframe>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/${story.videoId}"
+          title="${story.artist} - ${story.title}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
 
-      <h2 class="video-title">
-        ${story.artist} — ${story.title}
-      </h2>
+      <h2>${story.artist} — ${story.title}</h2>
 
-      <p class="video-description">
+      <p class="description">
         ${story.description}
       </p>
 
       <div class="video-details">
 
-        <div class="detail-item">
+        <div>
           <span>ARTIST</span>
           <p>${story.artist}</p>
         </div>
 
-        <div class="detail-item">
+        <div>
           <span>RECORDED</span>
           <p>${story.recordingDate}</p>
         </div>
 
-        <div class="detail-item">
+        <div>
           <span>LOCATION</span>
           <p>${story.location}</p>
           <p>${story.city}</p>
         </div>
 
-        <div class="detail-item">
-          <span>ORIGINAL RELEASE</span>
+        <div>
+          <span>RELEASED</span>
           <p>${story.releaseDate}</p>
         </div>
 
@@ -75,3 +75,4 @@ if (archive) {
 
     </article>
   `).join("");
+}
