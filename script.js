@@ -20,28 +20,6 @@ setInterval(() => {
 }, 5000);
 
 
-// ARCHIVE CONTENT
-
-const stories = [
-  {
-    date: "ARCHIVE — 1970s",
-    title: "A world that no longer exists.",
-    description: "Somewhere between memory and history.",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400"
-  },
-  {
-    date: "DIGITAL MEMORY — 1990s",
-    title: "Before everything became permanent.",
-    description: "Remembering the beginning of the digital age.",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400"
-  },
-  {
-    date: "CULTURE — 1980s",
-    title: "The beauty of another era.",
-    description: "A collection of moments that defined a generation.",
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1400"
-  }
-];
 
 const archive = document.getElementById("archive");
 
