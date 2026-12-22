@@ -6,6 +6,7 @@
 
   <title>POST-HISTORY</title>
 
+  <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -16,30 +17,38 @@
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
-      background: #000000;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #000000;
       color: #ffffff;
+    }
+
+    body {
       font-family: 'IBM Plex Mono', monospace;
     }
 
     .page-wrapper {
       width: 100%;
       min-height: 100vh;
+      padding: 75px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 75px 24px;
     }
+
+    /* HEADER */
 
     header {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      margin-bottom: 50px;
+      justify-content: center;
+      margin-bottom: 65px;
     }
 
     .site-title {
@@ -47,29 +56,35 @@
       font-size: clamp(32px, 7vw, 65px);
       font-weight: 700;
       letter-spacing: 3px;
-      margin: 0;
       text-align: center;
+      margin: 0 auto;
+      width: 100%;
     }
+
+    /* TAGLINE */
 
     #tagline {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 12px;
-      letter-spacing: 1px;
       line-height: 1.8;
-      margin-top: 22px;
+      letter-spacing: 1px;
       text-align: center;
+      margin: 25px auto 0;
     }
+
+    /* VIDEO */
 
     #video-archive {
       width: 100%;
       display: flex;
       justify-content: center;
+      align-items: center;
     }
 
     .video-container {
       width: 100%;
       max-width: 1250px;
-      margin: 30px auto;
+      margin: 0 auto;
       text-align: center;
     }
 
@@ -82,62 +97,78 @@
       margin: 0 auto;
     }
 
+    /* VIDEO TITLE */
+
     .video-title {
       font-family: 'Source Serif 4', serif;
-      font-size: clamp(22px, 3vw, 30px);
+      font-size: clamp(24px, 3vw, 34px);
       font-weight: 400;
-      margin: 30px auto 12px;
       text-align: center;
+      margin: 35px auto 12px;
     }
 
     .video-description {
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
+      text-align: center;
       line-height: 1.8;
-      margin-bottom: 30px;
+      margin-bottom: 35px;
     }
+
+    /* RECORDING DETAILS */
 
     .video-details {
       display: flex;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      gap: 45px;
+      gap: 55px;
       border-top: 1px solid #333333;
-      padding: 25px 10px;
-      margin-top: 25px;
+      padding: 30px 10px;
+      margin: 25px auto 0;
     }
 
     .detail-item {
-      min-width: 130px;
       text-align: center;
+      min-width: 130px;
     }
 
     .detail-item span {
       display: block;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 10px;
       letter-spacing: 1.5px;
-      color: #999999;
-      margin-bottom: 9px;
+      color: #888888;
+      margin-bottom: 10px;
     }
 
     .detail-item p {
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 12px;
       line-height: 1.7;
       margin: 0;
     }
 
+    /* FOOTER */
+
     footer {
-      width: 100%;
-      margin-top: 75px;
-      text-align: center;
+      margin-top: 90px;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 10px;
-      letter-spacing: 1px;
-      color: #888888;
+      letter-spacing: 1.5px;
+      color: #777777;
+      text-align: center;
     }
+
+    /* MOBILE */
 
     @media (max-width: 600px) {
       .page-wrapper {
-        padding: 55px 18px;
+        padding: 50px 18px;
+      }
+
+      header {
+        margin-bottom: 40px;
       }
 
       .video-details {
@@ -168,7 +199,102 @@
 
   </main>
 
-  <script src="script.js"></script>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    // RANDOM TAGLINE ON PAGE REFRESH
+
+    const taglines = [
+      "Don't be sad that it's over, be glad that it happened.",
+      "You may not like it, but this is what peak civilization looked like."
+    ];
+
+    const taglineElement = document.getElementById("tagline");
+
+    const randomIndex = Math.floor(
+      Math.random() * taglines.length
+    );
+
+    taglineElement.textContent = taglines[randomIndex];
+
+
+    // POST-HISTORY VIDEO ARCHIVE
+
+    const stories = [
+      {
+        artist: "Neil Young",
+        title: "Old Man",
+
+        videoId: "An2a1_Do_fc",
+
+        recordingDate: "February 23, 1971",
+
+        location: "BBC Television Theatre",
+
+        city: "Shepherd's Bush, London, England",
+
+        releaseDate: "1972",
+
+        description: "Live BBC television performance."
+      }
+    ];
+
+
+    // DISPLAY VIDEO
+
+    const archive = document.getElementById("video-archive");
+
+    archive.innerHTML = stories.map(story => `
+
+      <article class="video-container">
+
+        <iframe
+          src="https://www.youtube.com/embed/${story.videoId}"
+          title="${story.artist} - ${story.title}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+
+        <h2 class="video-title">
+          ${story.artist} — ${story.title}
+        </h2>
+
+        <p class="video-description">
+          ${story.description}
+        </p>
+
+        <div class="video-details">
+
+          <div class="detail-item">
+            <span>ARTIST</span>
+            <p>${story.artist}</p>
+          </div>
+
+          <div class="detail-item">
+            <span>RECORDED</span>
+            <p>${story.recordingDate}</p>
+          </div>
+
+          <div class="detail-item">
+            <span>LOCATION</span>
+            <p>${story.location}</p>
+            <p>${story.city}</p>
+          </div>
+
+          <div class="detail-item">
+            <span>ORIGINAL RELEASE</span>
+            <p>${story.releaseDate}</p>
+          </div>
+
+        </div>
+
+      </article>
+
+    `).join("");
+
+  </script>
 
 </body>
 </html>
