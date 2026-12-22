@@ -4,7 +4,6 @@ const taglines = [
   "You may not like it, but this is what peak civilization looked like."
 ];
 
-// Select a random tagline on every page refresh
 const taglineElement = document.getElementById("tagline");
 
 if (taglineElement) {
@@ -13,7 +12,7 @@ if (taglineElement) {
 }
 
 
-// POST-HISTORY VIDEO ARCHIVE
+// VIDEO ARCHIVE
 const stories = [
   {
     artist: "Neil Young",
@@ -28,7 +27,7 @@ const stories = [
 ];
 
 
-// DISPLAY ARCHIVE ENTRIES
+// DISPLAY VIDEOS
 const archive = document.getElementById("video-archive");
 
 if (archive) {
@@ -38,7 +37,6 @@ if (archive) {
       <iframe
         src="https://www.youtube.com/embed/${story.videoId}"
         title="${story.artist} - ${story.title}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen>
       </iframe>
 
@@ -77,8 +75,3 @@ if (archive) {
 
     </article>
   `).join("");
-}
-
-
-
-2. Make sur
