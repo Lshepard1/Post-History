@@ -1,3 +1,4 @@
+
 const taglines = [
   "Don't be sad that it's over, be glad that it happened.",
   "You may not like it, but this is what peak civilization looked like."
@@ -5,11 +6,10 @@ const taglines = [
 
 const taglineElement = document.getElementById("tagline");
 
-if (taglineElement) {
-  const randomTagline =
-    Math.floor(Math.random() * taglines.length);
+// Select one tagline when the page loads
+const randomIndex = Math.floor(Math.random() * taglines.length);
 
-  taglineElement.textContent = taglines[randomTagline];
+taglineElement.textContent = taglines[randomIndex];
 }
 
 
