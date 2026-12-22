@@ -1,156 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;500&family=Syncopate:wght@400;700&display=swap');
+
+/* RESET */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* GENERAL PAGE */
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #000000;
+  background: #000000;
   color: #F2F0EA;
   font-family: 'IBM Plex Mono', monospace;
+  min-height: 100vh;
 }
 
 /* HEADER */
 
 .masthead {
-  min-height: 65vh;
-  padding: 35px;
+  min-height: 85vh;
+  padding: 35px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  width: 100%;
 }
 
 .masthead h1 {
   font-family: 'Syncopate', sans-serif;
-  font-size: clamp(38px, 8vw, 85px);
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-align: center;
-  width: 100%;
+  font-size: clamp(42px, 9vw, 110px);
+  font-weight: 400;
+  letter-spacing: -4px;
+  line-height: 1.1;
 }
 
 /* TAGLINE */
 
 .tagline {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-  max-width: 650px;
+  font-size: clamp(12px, 2vw, 16px);
+  font-weight: 400;
   line-height: 1.8;
-  margin-top: 25px;
-  text-align: center;
+  max-width: 700px;
+  margin-top: 30px;
   transition: opacity 0.5s ease;
 }
 
+/* INTRO TEXT */
+
 .intro {
-  margin-top: 35px;
+  margin-top: 45px;
+  font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
   letter-spacing: 3px;
-  text-align: center;
+  text-transform: uppercase;
 }
 
-/* ARCHIVE */
+/* VIDEO ARCHIVE */
 
-.archive {
+.archive,
+#archive {
   width: 100%;
-  max-width: 1350px;
-  margin: auto;
-  padding: 30px;
-  text-align: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 45px;
 }
+
+/* INDIVIDUAL STORIES */
 
 .story {
   width: 100%;
-  margin: 0 auto 100px;
+  margin: 0 auto 120px;
   text-align: center;
 }
 
-/* VIDEO */
+/* VIDEO PLAYER */
 
-.video-frame {
-  width: 100%;
-  max-width: 1250px;
-  margin: 0 auto;
-}
-
-.video-frame iframe {
+.story iframe,
+.video-frame iframe,
+.story video {
   display: block;
   width: 100%;
+  max-width: 1250px;
   aspect-ratio: 16 / 9;
   height: auto;
+  margin: 0 auto;
   border: none;
+}
+
+/* STORY DATE */
+
+.story .date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888888;
+  margin-top: 25px;
+  text-transform: uppercase;
 }
 
 /* VIDEO TITLE */
 
 .story h2 {
   font-family: 'Source Serif 4', serif;
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: clamp(28px, 5vw, 55px);
   font-weight: 400;
-  margin-top: 30px;
+  line-height: 1.2;
+  margin-top: 15px;
   text-align: center;
 }
 
-.story .description {
+/* STORY DESCRIPTION */
+
+.story p {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
-  line-height: 1.7;
-  margin: 15px auto 30px;
-  text-align: center;
+  line-height: 1.9;
+  max-width: 650px;
+  margin: 18px auto 0;
+  color: #C4C4C4;
 }
 
-/* RECORDING DETAILS */
+/* VIDEO INFORMATION */
 
 .video-details {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 45px;
-  border-top: 1px solid #333;
+  max-width: 1000px;
+  margin: 35px auto 0;
   padding: 25px 10px;
-  margin: 25px auto 0;
+  border-top: 1px solid #333333;
+  text-align: center;
+}
+
+.video-details div {
+  min-width: 120px;
 }
 
 .video-details span {
   display: block;
-  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #777777;
+  font-size: 9px;
   letter-spacing: 2px;
-  color: #888;
   margin-bottom: 10px;
+  text-transform: uppercase;
 }
 
 .video-details p {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.7;
+  color: #F2F0EA;
+  margin: 0;
+}
+
+/* LOADING MESSAGE */
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #888888;
 }
 
 /* FOOTER */
 
 footer {
-  border-top: 1px solid #333;
+  border-top: 1px solid #333333;
   padding: 35px;
   display: flex;
-  justify-content: center;
-  text-align: center;
-  font-size: 10px;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
   letter-spacing: 2px;
-  color: #888;
+  color: #888888;
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
+
   .masthead {
-    min-height: 55vh;
+    min-height: 75vh;
     padding: 20px;
   }
 
-  .archive {
-    padding: 15px;
+  .masthead h1 {
+    font-size: clamp(34px, 11vw, 60px);
+    letter-spacing: -2px;
+  }
+
+  .tagline {
+    font-size: 12px;
+    max-width: 340px;
+  }
+
+  .archive,
+  #archive {
+    padding: 20px 15px;
+  }
+
+  .story {
+    margin-bottom: 75px;
+  }
+
+  .story h2 {
+    font-size: 32px;
   }
 
   .video-details {
@@ -159,6 +228,7 @@ footer {
 
   footer {
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
+    text-align: center;
   }
 }
