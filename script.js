@@ -1,94 +1,128 @@
-const stories = [
-  {
-    title: "Old Man",
-    artist: "Neil Young",
-    date: "February 23, 1971",
-    description: "A live performance of 'Old Man' by Neil Young, recorded at the BBC Radio Theatre.",
-    image: "",
-    videoId: "An2a1_Do_fc"
-  }
-];
 const taglines = [
   "Don't be sad that it's over, be glad that it happened.",
   "You may not like it, but this is what peak civilization looked like."
 ];
 
-let taglineIndex = 0;
-
 const taglineElement = document.getElementById("tagline");
 
-setInterval(() => {
-  taglineElement.style.opacity = 0;
+if (taglineElement) {
+  const randomTagline =
+    Math.floor(Math.random() * taglines.length);
 
-  setTimeout(() => {
-    taglineIndex = (taglineIndex + 1) % taglines.length;
-    taglineElement.textContent = taglines[taglineIndex];
-    taglineElement.style.opacity = 1;
-  }, 500);
-
-}, 5000);
+  taglineElement.textContent = taglines[randomTagline];
+}
 
 
+// 2. ARCHIVE — your cultural collection
+
+const stories = [
+  {
+    title: "Old Man",
+    artist: "Neil Young",
+    date: "February 23, 1971",
+    description:
+      "Neil Young performs 'Old Man' live for the BBC at Television Theatre in Shepherd's Bush, London. A performance from an earlier era, preserved on film.",
+    videoId: "An2a1_Do_fc",
+    source: "https://www.youtube.com/watch?v=An2a1_Do_fc"
+  }
+
+  // Add future posts here, separated by commas.
+];
+
+
+// 3. DISPLAY POSTS
 
 const archive = document.getElementById("archive");
 
-let storyIndex = 0;
+function createPost(story) {
 
-function loadStories() {
-  for (let i = 0; i < 3; i++) {
-    const story = stories[storyIndex % stories.length];
+  const article = document.createElement("article");
+  article.className = "story";
 
-    const article = document.createElement("article");
-    article.className = "story";
+  // Image, if the post has one
 
-    if (story.image) {
-  const image = document.createElement("img");
-  image.src = story.image;
-  image.alt = story.title;
-  image.loading = "lazy";
-  article.appendChild(image);
-}
+  if (story.image) {
+    const image = document.createElement("img");
 
-    const date = document.createElement("div");
-    date.className = "date";
-    date.textContent = story.date;
+    image.src = story.image;
+    image.alt = story.title;
+    image.loading = "lazy";
 
-    const title = document.createElement("h2");
-    title.textContent = story.title;
-
-    const description = document.createElement("p");
-    description.textContent = story.description;
-
-if (story.videoId) {
-  const video = document.createElement("iframe");
-
-  video.src = `https://www.youtube.com/embed/${story.videoId}`;
-  video.title = `${story.artist} - ${story.title}`;
-  video.width = "100%";
-  video.height = "315";
-  video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  video.allowFullscreen = true;
-  video.loading = "lazy";
-
-  article.appendChild(video);
-}
-    
-
-    article.append(image, date, title, description);
-    archive.appendChild(article);
-
-    storyIndex++;
+    article.appendChild(image);
   }
+
+  // YouTube video, if the post has one
+
+  if (story.videoId) {
+    const video = document.createElement("iframe");
+
+    video.src =
+      `https://www.youtube.com/embed/${story.videoId}`;
+
+    video.title = `${story.artist} - ${story.title}`;
+    video.width = "100%";
+    video.height = "500";
+
+    video.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+    video.allowFullscreen = true;
+    video.loading = "lazy";
+
+    video.style.border = "none";
+
+    article.appendChild(video);
+  }
+
+  // Date
+
+  const date = document.createElement("div");
+  date.className = "date";
+  date.textContent = story.date;
+
+  article.appendChild(date);
+
+  // Title
+
+  const title = document.createElement("h2");
+  title.textContent = story.title;
+
+  article.appendChild(title);
+
+  // Artist / creator
+
+  const artist = document.createElement("p");
+  artist.className = "artist";
+  artist.textContent = story.artist;
+
+  article.appendChild(artist);
+
+  // Description
+
+  const description = document.createElement("p");
+  description.textContent = story.description;
+
+  article.appendChild(description);
+
+  // Original source
+
+  if (story.source) {
+    const source = document.createElement("a");
+
+    source.href = story.source;
+    source.textContent = "SOURCE";
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+
+    article.appendChild(source);
+  }
+
+  archive.appendChild(article);
 }
 
-loadStories();
 
+// 4. LOAD THE ARCHIVE
 
-
-const observer = new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting) {
-    loadStories();
-  }
-});
-
-observer.observe(document.getElementById("loading"));
+if (archive) {
+  stories.forEach(createPost);
+}
