@@ -1,128 +1,84 @@
-
+// POST-HISTORY TAGLINES
 const taglines = [
   "Don't be sad that it's over, be glad that it happened.",
   "You may not like it, but this is what peak civilization looked like."
 ];
 
+// Select a random tagline on every page refresh
 const taglineElement = document.getElementById("tagline");
 
-// Select one tagline when the page loads
-const randomIndex = Math.floor(Math.random() * taglines.length);
-
-taglineElement.textContent = taglines[randomIndex];
+if (taglineElement) {
+  const randomIndex = Math.floor(Math.random() * taglines.length);
+  taglineElement.textContent = taglines[randomIndex];
 }
 
 
-// 2. ARCHIVE — your cultural collection
-
+// POST-HISTORY VIDEO ARCHIVE
 const stories = [
   {
-    title: "Old Man",
     artist: "Neil Young",
-    date: "February 23, 1971",
-    description:
-      "Neil Young performs 'Old Man' live for the BBC at Television Theatre in Shepherd's Bush, London. A performance from an earlier era, preserved on film.",
+    title: "Old Man",
     videoId: "An2a1_Do_fc",
-    source: "https://www.youtube.com/watch?v=An2a1_Do_fc"
+    recordingDate: "February 23, 1971",
+    location: "BBC Television Theatre",
+    city: "Shepherd's Bush, London, England",
+    releaseDate: "1972",
+    description: "A live BBC television performance."
   }
-
-  // Add future posts here, separated by commas.
 ];
 
 
-// 3. DISPLAY POSTS
-
-const archive = document.getElementById("archive");
-
-function createPost(story) {
-
-  const article = document.createElement("article");
-  article.className = "story";
-
-  // Image, if the post has one
-
-  if (story.image) {
-    const image = document.createElement("img");
-
-    image.src = story.image;
-    image.alt = story.title;
-    image.loading = "lazy";
-
-    article.appendChild(image);
-  }
-
-  // YouTube video, if the post has one
-
-  if (story.videoId) {
-    const video = document.createElement("iframe");
-
-    video.src =
-      `https://www.youtube.com/embed/${story.videoId}`;
-
-    video.title = `${story.artist} - ${story.title}`;
-    video.width = "100%";
-    video.height = "500";
-
-    video.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-
-    video.allowFullscreen = true;
-    video.loading = "lazy";
-
-    video.style.border = "none";
-
-    article.appendChild(video);
-  }
-
-  // Date
-
-  const date = document.createElement("div");
-  date.className = "date";
-  date.textContent = story.date;
-
-  article.appendChild(date);
-
-  // Title
-
-  const title = document.createElement("h2");
-  title.textContent = story.title;
-
-  article.appendChild(title);
-
-  // Artist / creator
-
-  const artist = document.createElement("p");
-  artist.className = "artist";
-  artist.textContent = story.artist;
-
-  article.appendChild(artist);
-
-  // Description
-
-  const description = document.createElement("p");
-  description.textContent = story.description;
-
-  article.appendChild(description);
-
-  // Original source
-
-  if (story.source) {
-    const source = document.createElement("a");
-
-    source.href = story.source;
-    source.textContent = "SOURCE";
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-
-    article.appendChild(source);
-  }
-
-  archive.appendChild(article);
-}
-
-
-// 4. LOAD THE ARCHIVE
+// DISPLAY ARCHIVE ENTRIES
+const archive = document.getElementById("video-archive");
 
 if (archive) {
-  stories.forEach(createPost);
+  archive.innerHTML = stories.map(story => `
+    <article class="video-container">
+
+      <iframe
+        src="https://www.youtube.com/embed/${story.videoId}"
+        title="${story.artist} - ${story.title}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+
+      <h2 class="video-title">
+        ${story.artist} — ${story.title}
+      </h2>
+
+      <p class="video-description">
+        ${story.description}
+      </p>
+
+      <div class="video-details">
+
+        <div class="detail-item">
+          <span>ARTIST</span>
+          <p>${story.artist}</p>
+        </div>
+
+        <div class="detail-item">
+          <span>RECORDED</span>
+          <p>${story.recordingDate}</p>
+        </div>
+
+        <div class="detail-item">
+          <span>LOCATION</span>
+          <p>${story.location}</p>
+          <p>${story.city}</p>
+        </div>
+
+        <div class="detail-item">
+          <span>ORIGINAL RELEASE</span>
+          <p>${story.releaseDate}</p>
+        </div>
+
+      </div>
+
+    </article>
+  `).join("");
 }
+
+
+
+2. Make sur
