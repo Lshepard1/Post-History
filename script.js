@@ -1,9 +1,14 @@
+// ======================================
+// POST-HISTORY
+// ======================================
+
+// TAGLINES - RANDOM ON PAGE REFRESH
+
 const taglines = [
   "Don't be sad that it's over, be glad that it happened.",
   "You may not like it, but this is what peak civilization looked like."
 ];
 
-// Random tagline on page refresh
 const taglineElement = document.getElementById("tagline");
 
 if (taglineElement) {
@@ -11,28 +16,39 @@ if (taglineElement) {
   taglineElement.textContent = taglines[randomIndex];
 }
 
-// POST-HISTORY ARCHIVE
+
+// ======================================
+// VIDEO ARCHIVE
+// ======================================
+
 const stories = [
   {
     title: "Old Man",
     artist: "Neil Young",
-    videoId: "An2a1_Do_fc",
-    recordingDate: "February 23, 1971",
-    location: "BBC Television Theatre",
-    city: "Shepherd's Bush, London, England",
+    date: "February 23, 1971",
+    location: "BBC Radio Theatre",
+    city: "London, England",
     releaseDate: "1972",
-    description: "A live BBC In Concert performance."
+    description: "A live performance of Old Man by Neil Young.",
+    videoId: "An2a1_Do_fc"
   }
 ];
 
-// IMPORTANT: Your HTML uses id="archive"
+
+// ======================================
+// DISPLAY ARCHIVE
+// ======================================
+
 const archive = document.getElementById("archive");
 
 if (archive) {
+
   archive.innerHTML = stories.map(story => `
+
     <article class="story">
 
       <div class="video-frame">
+
         <iframe
           src="https://www.youtube.com/embed/${story.videoId}"
           title="${story.artist} - ${story.title}"
@@ -40,6 +56,11 @@ if (archive) {
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen>
         </iframe>
+
+      </div>
+
+      <div class="date">
+        RECORDED ${story.date}
       </div>
 
       <h2>${story.artist} — ${story.title}</h2>
@@ -56,8 +77,8 @@ if (archive) {
         </div>
 
         <div>
-          <span>RECORDED</span>
-          <p>${story.recordingDate}</p>
+          <span>RECORDING DATE</span>
+          <p>${story.date}</p>
         </div>
 
         <div>
@@ -67,12 +88,14 @@ if (archive) {
         </div>
 
         <div>
-          <span>RELEASED</span>
+          <span>ORIGINAL RELEASE</span>
           <p>${story.releaseDate}</p>
         </div>
 
       </div>
 
     </article>
+
   `).join("");
+
 }
