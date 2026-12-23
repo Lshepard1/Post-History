@@ -1,203 +1,207 @@
-/* =================================
+/* ======================================
    POST-HISTORY
-   ARCHIVAL MUSEUM AESTHETIC
-================================= */
-
-/* GLOBAL */
+====================================== */
 
 * {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  background-color: #E9E5DA;
-  color: #25241F;
-  font-family: 'Source Serif 4', serif;
+    background-color: #171715;
+    color: #e9e6de;
+    font-family: 'IBM Plex Mono', monospace;
 }
 
 
-/* =================================
-   HEADER
-================================= */
+/* ======================================
+   MASTHEAD
+====================================== */
 
-.site-header {
-  text-align: center;
-  padding: 65px 20px 55px;
+.masthead {
+    min-height: 48vh;
+    padding: 45px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
-.site-title {
-  font-family: 'Syncopate', sans-serif;
-  font-size: clamp(32px, 6vw, 64px);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 1.1;
-  margin: 0 0 4px;
-  color: #25241F;
+.masthead h1 {
+    font-family: 'Syncopate', sans-serif;
+    font-size: clamp(36px, 7vw, 76px);
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
 .tagline {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1.4;
-  margin: 0;
-  color: #777166;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(15px, 2vw, 20px);
+    line-height: 1.7;
+    max-width: 750px;
+    margin-top: 28px;
+    text-align: center;
 }
 
 
-/* =================================
+/* ======================================
    ARCHIVE
-================================= */
+====================================== */
 
-main {
-  width: 100%;
+.archive {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 30px;
 }
 
-.archive-section {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 30px;
+.archive-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #49463f;
+    padding-bottom: 15px;
+    margin-bottom: 75px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa69b;
 }
 
-.post-container {
-  display: flex;
-  flex-direction: column;
-}
 
-
-/* =================================
-   INDIVIDUAL POSTS
-================================= */
+/* ======================================
+   POSTS
+====================================== */
 
 .post {
-  width: 100%;
-  margin-bottom: 75px;
-  padding-bottom: 45px;
-  border-bottom: 1px solid #C9C3B7;
+    width: 100%;
+    margin: 0 auto 105px;
+    text-align: center;
 }
 
-.post-date {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #777166;
-  margin: 0 0 15px;
+.post-media {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
 }
 
+.post-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
 
-/* =================================
-   VIDEO
-================================= */
-
-.post-video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: none;
-  background-color: #D8D2C6;
+.post-media iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: none;
 }
 
 
-/* =================================
-   PHOTOGRAPHS
-================================= */
+/* ======================================
+   POST INFORMATION
+====================================== */
 
-.post-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  background-color: #D8D2C6;
+.post-information {
+    margin-top: 28px;
+    text-align: center;
 }
 
-
-/* =================================
-   LOWER THIRD CAPTIONS
-================================= */
-
-.lower-third {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.6;
-  text-transform: uppercase;
-
-  color: #25241F;
-
-  margin-top: 16px;
-  padding-left: 15px;
-
-  border-left: 3px solid #A59D8F;
-
-  opacity: 0.9;
+.post-information h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 10px;
 }
 
-
-/* =================================
-   FOOTER
-================================= */
-
-footer {
-  width: 100%;
-  text-align: center;
-  padding: 30px 20px;
-  border-top: 1px solid #C9C3B7;
-  margin-top: 20px;
+.post-director {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #aaa69b;
+    margin-top: 10px;
 }
 
-footer p {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: #777166;
-  margin: 0;
-}
-
-
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
-
-@media (max-width: 600px) {
-
-  .site-header {
-    padding: 45px 15px 40px;
-  }
-
-  .site-title {
-    font-size: 30px;
-  }
-
-  .tagline {
-    font-size: 10px;
-  }
-
-  .archive-section {
-    padding: 0 16px;
-  }
-
-  .post {
-    margin-bottom: 50px;
-    padding-bottom: 30px;
-  }
-
-  .lower-third {
-    font-size: 13px;
+.post-year {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #aaa69b;
     margin-top: 12px;
-  }
+}
 
-  .post-date {
+
+/* ======================================
+   FOOTER
+====================================== */
+
+.site-footer {
+    border-top: 1px solid #49463f;
+    padding: 30px 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
-  }
+    letter-spacing: 1px;
+    color: #aaa69b;
+}
+
+.site-footer a {
+    color: #aaa69b;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: #ffffff;
+}
+
+
+/* ======================================
+   MOBILE
+====================================== */
+
+@media (max-width: 650px) {
+
+    .masthead {
+        min-height: 38vh;
+        padding: 30px 18px;
+    }
+
+    .masthead h1 {
+        font-size: 32px;
+    }
+
+    .tagline {
+        font-size: 14px;
+    }
+
+    .archive {
+        padding: 18px;
+    }
+
+    .archive-heading {
+        font-size: 8px;
+        letter-spacing: 1px;
+        margin-bottom: 50px;
+    }
+
+    .post {
+        margin-bottom: 75px;
+    }
+
+    .site-footer {
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 9px;
+    }
 
 }
