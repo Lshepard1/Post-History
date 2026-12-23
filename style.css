@@ -1,135 +1,203 @@
+/* =================================
+   POST-HISTORY
+   ARCHIVAL MUSEUM AESTHETIC
+================================= */
+
+/* GLOBAL */
+
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  background-color: #000;
-  color: #f2f2f2;
-  font-family: "Source Serif 4", serif;
-  padding: 45px;
+html {
+  scroll-behavior: smooth;
 }
 
-/* HEADER */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #E9E5DA;
+  color: #25241F;
+  font-family: 'Source Serif 4', serif;
+}
+
+
+/* =================================
+   HEADER
+================================= */
 
 .site-header {
   text-align: center;
-  padding: 65px 0 90px;
+  padding: 65px 20px 55px;
 }
 
 .site-title {
-  font-family: "Syncopate", sans-serif;
-  font-size: clamp(38px, 7vw, 82px);
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(32px, 6vw, 64px);
   font-weight: 700;
-  letter-spacing: 4px;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  margin: 0 0 4px;
+  color: #25241F;
 }
 
 .tagline {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: clamp(12px, 1.5vw, 17px);
-  margin-top: 25px;
-  color: #aaa;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+  color: #777166;
 }
 
-/* ARCHIVE */
+
+/* =================================
+   ARCHIVE
+================================= */
+
+main {
+  width: 100%;
+}
 
 .archive-section {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 0 30px;
 }
 
 .post-container {
   display: flex;
   flex-direction: column;
-  gap: 100px;
 }
+
+
+/* =================================
+   INDIVIDUAL POSTS
+================================= */
 
 .post {
   width: 100%;
-  padding-bottom: 65px;
-  border-bottom: 1px solid #333;
-}
-
-.post-title {
-  font-family: "Source Serif 4", serif;
-  font-size: 32px;
-  font-weight: 400;
-  margin-bottom: 10px;
+  margin-bottom: 75px;
+  padding-bottom: 45px;
+  border-bottom: 1px solid #C9C3B7;
 }
 
 .post-date {
-  font-family: "IBM Plex Mono", monospace;
-  color: #888;
-  font-size: 12px;
-  margin-bottom: 25px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #777166;
+  margin: 0 0 15px;
 }
 
-.post-description {
-  font-family: "Source Serif 4", serif;
-  font-size: 16px;
-  color: #bbb;
-  margin-top: 18px;
-}
 
-/* VIDEO */
+/* =================================
+   VIDEO
+================================= */
 
 .post-video {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   border: none;
-  display: block;
+  background-color: #D8D2C6;
 }
 
-/* PHOTOGRAPH */
+
+/* =================================
+   PHOTOGRAPHS
+================================= */
 
 .post-image {
   display: block;
   width: 100%;
-  max-height: 750px;
+  height: auto;
   object-fit: contain;
-  object-position: left center;
+  background-color: #D8D2C6;
 }
 
-/* FOOTER */
 
-.site-footer {
-  text-align: center;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: #666;
-  padding: 80px 0 30px;
-}
+/* =================================
+   LOWER THIRD CAPTIONS
+================================= */
 
-/* MOBILE */
-
-@media (max-width: 600px) {
-  body {
-    padding: 22px;
-  }
-
-  .site-header {
-    padding: 55px 0 65px;
-  }
-
-  .post-container {
-    gap: 65px;
-  }
-
-  .post-title {
-    font-size: 25px;
-  }
-}
 .lower-third {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.04em;
+  line-height: 1.6;
   text-transform: uppercase;
+
+  color: #25241F;
+
   margin-top: 16px;
   padding-left: 15px;
-  border-left: 3px solid #888;
-  line-height: 1.6;
+
+  border-left: 3px solid #A59D8F;
+
   opacity: 0.9;
-}tom: 65px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid #C9C3B7;
+  margin-top: 20px;
+}
+
+footer p {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #777166;
+  margin: 0;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+  .site-header {
+    padding: 45px 15px 40px;
+  }
+
+  .site-title {
+    font-size: 30px;
+  }
+
+  .tagline {
+    font-size: 10px;
+  }
+
+  .archive-section {
+    padding: 0 16px;
+  }
+
+  .post {
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+  }
+
+  .lower-third {
+    font-size: 13px;
+    margin-top: 12px;
+  }
+
+  .post-date {
+    font-size: 10px;
+  }
+
 }
