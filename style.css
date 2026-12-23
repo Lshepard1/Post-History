@@ -1,3 +1,4 @@
+
 /* ======================================
    POST-HISTORY
 ====================================== */
@@ -9,8 +10,8 @@
 }
 
 body {
-    background-color: #171715;
-    color: #e9e6de;
+    background-color: #E9E6DE;
+    color: #292824;
     font-family: 'IBM Plex Mono', monospace;
 }
 
@@ -34,15 +35,17 @@ body {
     font-size: clamp(36px, 7vw, 76px);
     font-weight: 700;
     letter-spacing: 2px;
+    color: #292824;
 }
 
 .tagline {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: clamp(15px, 2vw, 20px);
+    font-size: clamp(16px, 2vw, 21px);
     line-height: 1.7;
     max-width: 750px;
     margin-top: 28px;
     text-align: center;
+    color: #55534C;
 }
 
 
@@ -61,12 +64,21 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #49463f;
+    border-bottom: 1px solid #C7C2B7;
     padding-bottom: 15px;
     margin-bottom: 75px;
     font-size: 10px;
     letter-spacing: 2px;
-    color: #aaa69b;
+    color: #77736A;
+}
+
+.archive-heading a {
+    color: #77736A;
+    text-decoration: none;
+}
+
+.archive-heading a:hover {
+    color: #292824;
 }
 
 
@@ -117,13 +129,14 @@ body {
     font-weight: 400;
     line-height: 1.4;
     margin-bottom: 10px;
+    color: #292824;
 }
 
 .post-director {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     letter-spacing: 1px;
-    color: #aaa69b;
+    color: #77736A;
     margin-top: 10px;
 }
 
@@ -131,7 +144,7 @@ body {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     letter-spacing: 2px;
-    color: #aaa69b;
+    color: #77736A;
     margin-top: 12px;
 }
 
@@ -141,7 +154,7 @@ body {
 ====================================== */
 
 .site-footer {
-    border-top: 1px solid #49463f;
+    border-top: 1px solid #C7C2B7;
     padding: 30px 25px;
 
     display: flex;
@@ -152,16 +165,7 @@ body {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
     letter-spacing: 1px;
-    color: #aaa69b;
-}
-
-.site-footer a {
-    color: #aaa69b;
-    text-decoration: none;
-}
-
-.site-footer a:hover {
-    color: #ffffff;
+    color: #77736A;
 }
 
 
@@ -189,7 +193,7 @@ body {
     }
 
     .archive-heading {
-        font-size: 8px;
+        font-size: 9px;
         letter-spacing: 1px;
         margin-bottom: 50px;
     }
