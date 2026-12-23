@@ -1,5 +1,12 @@
 
 const posts = [
+{
+    title: "The Great Rock 'n' Roll Swindle",
+    date: "1980",
+    director: "Julian Temple",
+    video: "https://www.youtube.com/embed/sog3TRLPXB0"
+},
+    
     {
         title: "Mick Jagger and Andy Warhol",
         date: "2026-12-22",
