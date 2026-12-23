@@ -122,24 +122,14 @@ body {
 }
 .lower-third {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin-top: 12px;
-  padding-left: 12px;
-  border-left: 2px solid #888;
+  margin-top: 16px;
+  padding-left: 15px;
+  border-left: 3px solid #888;
   line-height: 1.6;
-  opacity: 0.75;
-}
-
-.post-date {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  margin-bottom: 12px;
-  opacity: 0.55;
-}
-
-.post {
-  margin-bottom: 65px;
+  opacity: 0.9;
+}tom: 65px;
 }
