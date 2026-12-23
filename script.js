@@ -1,9 +1,10 @@
+
 // ======================================
 // POST-HISTORY
 // ======================================
 
 
-// TAGLINES - CHANGE ON PAGE REFRESH
+// ROTATING TAGLINE
 
 const taglines = [
     "Don't be sad that it's over, be glad that it happened.",
@@ -53,7 +54,7 @@ const posts = [
 
 
 // ======================================
-// SORT POSTS: NEWEST TO OLDEST
+// NEWEST TO OLDEST
 // ======================================
 
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -71,8 +72,6 @@ if (postContainer) {
 
         const article = document.createElement("article");
         article.className = "post";
-
-        // MEDIA
 
         const media = document.createElement("div");
         media.className = "post-media";
@@ -105,9 +104,6 @@ if (postContainer) {
 
         article.appendChild(media);
 
-
-        // POST INFORMATION
-
         const information = document.createElement("div");
         information.className = "post-information";
 
@@ -115,7 +111,6 @@ if (postContainer) {
         title.textContent = post.title;
 
         information.appendChild(title);
-
 
         if (post.director) {
 
@@ -127,7 +122,6 @@ if (postContainer) {
             information.appendChild(director);
 
         }
-
 
         const year = document.createElement("p");
 
@@ -145,4 +139,5 @@ if (postContainer) {
 } else {
 
     console.error("POST-HISTORY: Post container not found.");
-   }
+
+}
