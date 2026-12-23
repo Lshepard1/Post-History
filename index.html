@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,295 +7,52 @@
 
   <title>POST-HISTORY</title>
 
-  <!-- FONTS -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background-color: #000000;
-      color: #ffffff;
-    }
-
-    body {
-      font-family: 'IBM Plex Mono', monospace;
-    }
-
-    .page-wrapper {
-      width: 100%;
-      min-height: 100vh;
-      padding: 75px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    /* HEADER */
-
-    header {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 65px;
-    }
-
-    .site-title {
-      font-family: 'Syncopate', sans-serif;
-      font-size: clamp(32px, 7vw, 65px);
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-align: center;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    /* TAGLINE */
-
-    #tagline {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      line-height: 1.8;
-      letter-spacing: 1px;
-      text-align: center;
-      margin: 25px auto 0;
-    }
-
-    /* VIDEO */
-
-    #video-archive {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .video-container {
-      width: 100%;
-      max-width: 1250px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .video-container iframe {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      height: auto;
-      border: none;
-      margin: 0 auto;
-    }
-
-    /* VIDEO TITLE */
-
-    .video-title {
-      font-family: 'Source Serif 4', serif;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 400;
-      text-align: center;
-      margin: 35px auto 12px;
-    }
-
-    .video-description {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      text-align: center;
-      line-height: 1.8;
-      margin-bottom: 35px;
-    }
-
-    /* RECORDING DETAILS */
-
-    .video-details {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 55px;
-      border-top: 1px solid #333333;
-      padding: 30px 10px;
-      margin: 25px auto 0;
-    }
-
-    .detail-item {
-      text-align: center;
-      min-width: 130px;
-    }
-
-    .detail-item span {
-      display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      color: #888888;
-      margin-bottom: 10px;
-    }
-
-    .detail-item p {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    /* FOOTER */
-
-    footer {
-      margin-top: 90px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      color: #777777;
-      text-align: center;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 600px) {
-      .page-wrapper {
-        padding: 50px 18px;
-      }
-
-      header {
-        margin-bottom: 40px;
-      }
-
-      .video-details {
-        gap: 25px;
-      }
-
-      #tagline {
-        font-size: 10px;
-      }
-    }
-  </style>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <main class="page-wrapper">
+  <header class="site-header">
 
-    <header>
-      <h1 class="site-title">POST-HISTORY</h1>
-      <p id="tagline"></p>
-    </header>
+    <h1 class="site-title">POST-HISTORY</h1>
 
-    <section id="video-archive"></section>
+    <p id="tagline" class="tagline">
+      Don't be sad that it's over, be glad that it happened.
+    </p>
 
-    <footer>
-      AN ARCHIVE OF CULTURE, MUSIC &amp; MEMORY.
-    </footer>
+  </header>
+
+  <main>
+
+    <section class="archive-section">
+
+      <div class="section-heading">
+        <h2>ARCHIVE</h2>
+      </div>
+
+      <!-- Posts are automatically inserted here -->
+      <div id="post-container" class="post-container"></div>
+
+    </section>
 
   </main>
 
+  <footer class="site-footer">
+    <p>POST-HISTORY — AN ONGOING CULTURAL ARCHIVE</p>
+  </footer>
 
-  <!-- JAVASCRIPT -->
-  <script>
+  <!-- Load archive data FIRST -->
+  <script src="posts.js"></script>
 
-    // RANDOM TAGLINE ON PAGE REFRESH
-
-    const taglines = [
-      "Don't be sad that it's over, be glad that it happened.",
-      "You may not like it, but this is what peak civilization looked like."
-    ];
-
-    const taglineElement = document.getElementById("tagline");
-
-    const randomIndex = Math.floor(
-      Math.random() * taglines.length
-    );
-
-    taglineElement.textContent = taglines[randomIndex];
-
-
-    // POST-HISTORY VIDEO ARCHIVE
-
-    const stories = [
-      {
-        artist: "Neil Young",
-        title: "Old Man",
-
-        videoId: "An2a1_Do_fc",
-
-        recordingDate: "February 23, 1971",
-
-        location: "BBC Television Theatre",
-
-        city: "Shepherd's Bush, London, England",
-
-        releaseDate: "1972",
-
-        description: "Live BBC television performance."
-      }
-    ];
-
-
-    // DISPLAY VIDEO
-
-    const archive = document.getElementById("video-archive");
-
-    archive.innerHTML = stories.map(story => `
-
-      <article class="video-container">
-
-        <iframe
-          src="https://www.youtube.com/embed/${story.videoId}"
-          title="${story.artist} - ${story.title}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-
-        <h2 class="video-title">
-          ${story.artist} — ${story.title}
-        </h2>
-
-        <p class="video-description">
-          ${story.description}
-        </p>
-
-        <div class="video-details">
-
-          <div class="detail-item">
-            <span>ARTIST</span>
-            <p>${story.artist}</p>
-          </div>
-
-          <div class="detail-item">
-            <span>RECORDED</span>
-            <p>${story.recordingDate}</p>
-          </div>
-
-          <div class="detail-item">
-            <span>LOCATION</span>
-            <p>${story.location}</p>
-            <p>${story.city}</p>
-          </div>
-
-          <div class="detail-item">
-            <span>ORIGINAL RELEASE</span>
-            <p>${story.releaseDate}</p>
-          </div>
-
-        </div>
-
-      </article>
-
-    `).join("");
-
-  </script>
+  <!-- Load website functionality SECOND -->
+  <script src="script.js"></script>
 
 </body>
 </html>
