@@ -35,7 +35,8 @@ const posts = [
     },
 
     {
-        title: "Mick Jagger and Andy Warhol",
+        title: "Mick Jagger",
+        artist:"Andy Warhol",
         date: "2026-12-22",
         year: "1975",
         type: "image",
@@ -43,9 +44,9 @@ const posts = [
     },
 
     {
-        title: "Neil Young",
+        title: "Neil Young Live at BBC Radio Theater",
         date: "2026-12-20",
-        year: "1972",
+        year: "1971",
         type: "video",
         url: "https://www.youtube.com/embed/An2a1_Do_fc"
     }
