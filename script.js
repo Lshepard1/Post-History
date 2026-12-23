@@ -62,8 +62,8 @@ document.getElementById("year").textContent =
   new Date().getFullYear();
 
 const taglines = [
-  "Don't be sad that it's over, be glad that it happened.",
-  "You may not like it, but this is what peak civilization looked like."
+  "DON'T BE SAD THAT IT'S OVER, BE GLAD THAT IT HAPPENED.",
+  "YOU MAY NOT LIKE IT, BUT IS WHAT PEAK CIVILIZATION LOOKED LIKE."
 ];
 
 document.getElementById("tagline").textContent =
