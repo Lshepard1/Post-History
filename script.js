@@ -1,207 +1,148 @@
-/* ======================================
-   POST-HISTORY
-====================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background-color: #171715;
-    color: #e9e6de;
-    font-family: 'IBM Plex Mono', monospace;
-}
+// ======================================
+// POST-HISTORY
+// ======================================
 
 
-/* ======================================
-   MASTHEAD
-====================================== */
+// TAGLINES - CHANGE ON PAGE REFRESH
 
-.masthead {
-    min-height: 48vh;
-    padding: 45px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
+const taglines = [
+    "Don't be sad that it's over, be glad that it happened.",
+    "You may not like it, but this is what peak civilization looked like."
+];
 
-.masthead h1 {
-    font-family: 'Syncopate', sans-serif;
-    font-size: clamp(36px, 7vw, 76px);
-    font-weight: 700;
-    letter-spacing: 2px;
-}
+const taglineElement = document.getElementById("tagline");
 
-.tagline {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: clamp(15px, 2vw, 20px);
-    line-height: 1.7;
-    max-width: 750px;
-    margin-top: 28px;
-    text-align: center;
+if (taglineElement) {
+    const randomIndex = Math.floor(Math.random() * taglines.length);
+    taglineElement.textContent = taglines[randomIndex];
 }
 
 
-/* ======================================
-   ARCHIVE
-====================================== */
+// ======================================
+// POST DATABASE
+// ======================================
 
-.archive {
-    width: 100%;
-    max-width: 1350px;
-    margin: 0 auto;
-    padding: 30px;
-}
+const posts = [
 
-.archive-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #49463f;
-    padding-bottom: 15px;
-    margin-bottom: 75px;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #aaa69b;
-}
+    {
+        title: "The Great Rock 'n' Roll Swindle",
+        date: "1980-01-01",
+        year: "1980",
+        director: "Julian Temple",
+        type: "video",
+        url: "https://www.youtube.com/embed/sog3TRLPXB0"
+    },
 
+    {
+        title: "Mick Jagger and Andy Warhol",
+        date: "2026-12-22",
+        year: "1975",
+        type: "image",
+        image: "images/mick-jagger-warhol.jpg"
+    },
 
-/* ======================================
-   POSTS
-====================================== */
-
-.post {
-    width: 100%;
-    margin: 0 auto 105px;
-    text-align: center;
-}
-
-.post-media {
-    width: 100%;
-    max-width: 1150px;
-    margin: 0 auto;
-}
-
-.post-media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-.post-media iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    border: none;
-}
-
-
-/* ======================================
-   POST INFORMATION
-====================================== */
-
-.post-information {
-    margin-top: 28px;
-    text-align: center;
-}
-
-.post-information h2 {
-    font-family: 'Source Serif 4', serif;
-    font-size: clamp(25px, 3vw, 38px);
-    font-weight: 400;
-    line-height: 1.4;
-    margin-bottom: 10px;
-}
-
-.post-director {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: #aaa69b;
-    margin-top: 10px;
-}
-
-.post-year {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #aaa69b;
-    margin-top: 12px;
-}
-
-
-/* ======================================
-   FOOTER
-====================================== */
-
-.site-footer {
-    border-top: 1px solid #49463f;
-    padding: 30px 25px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: #aaa69b;
-}
-
-.site-footer a {
-    color: #aaa69b;
-    text-decoration: none;
-}
-
-.site-footer a:hover {
-    color: #ffffff;
-}
-
-
-/* ======================================
-   MOBILE
-====================================== */
-
-@media (max-width: 650px) {
-
-    .masthead {
-        min-height: 38vh;
-        padding: 30px 18px;
+    {
+        title: "Neil Young",
+        date: "2026-12-20",
+        year: "1972",
+        type: "video",
+        url: "https://www.youtube.com/embed/An2a1_Do_fc"
     }
 
-    .masthead h1 {
-        font-size: 32px;
-    }
+];
 
-    .tagline {
-        font-size: 14px;
-    }
 
-    .archive {
-        padding: 18px;
-    }
+// ======================================
+// SORT POSTS: NEWEST TO OLDEST
+// ======================================
 
-    .archive-heading {
-        font-size: 8px;
-        letter-spacing: 1px;
-        margin-bottom: 50px;
-    }
+posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-    .post {
-        margin-bottom: 75px;
-    }
 
-    .site-footer {
-        flex-wrap: wrap;
-        gap: 12px;
-        font-size: 9px;
-    }
+// ======================================
+// DISPLAY POSTS
+// ======================================
 
-}
+const postContainer = document.getElementById("post-container");
+
+if (postContainer) {
+
+    posts.forEach(post => {
+
+        const article = document.createElement("article");
+        article.className = "post";
+
+        // MEDIA
+
+        const media = document.createElement("div");
+        media.className = "post-media";
+
+        if (post.type === "image") {
+
+            const image = document.createElement("img");
+
+            image.src = post.image;
+            image.alt = post.title;
+            image.loading = "lazy";
+
+            media.appendChild(image);
+
+        }
+
+        if (post.type === "video") {
+
+            const video = document.createElement("iframe");
+
+            video.src = post.url;
+            video.title = post.title;
+            video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            video.allowFullscreen = true;
+            video.loading = "lazy";
+
+            media.appendChild(video);
+
+        }
+
+        article.appendChild(media);
+
+
+        // POST INFORMATION
+
+        const information = document.createElement("div");
+        information.className = "post-information";
+
+        const title = document.createElement("h2");
+        title.textContent = post.title;
+
+        information.appendChild(title);
+
+
+        if (post.director) {
+
+            const director = document.createElement("p");
+
+            director.className = "post-director";
+            director.textContent = "DIR. BY " + post.director;
+
+            information.appendChild(director);
+
+        }
+
+
+        const year = document.createElement("p");
+
+        year.className = "post-year";
+        year.textContent = post.year;
+
+        information.appendChild(year);
+
+        article.appendChild(information);
+
+        postContainer.appendChild(article);
+
+    });
+
+} else {
+
+    console.error("POST-HISTORY: Post container not found.");
+   }
