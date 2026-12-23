@@ -1,8 +1,5 @@
-// ======================================
-// POST-HISTORY
-// ======================================
 
-// TAGLINES - RANDOM ON PAGE REFRESH
+/* ROTATING TAGLINES */
 
 const taglines = [
   "Don't be sad that it's over, be glad that it happened.",
@@ -17,89 +14,90 @@ if (taglineElement) {
 }
 
 
-// ======================================
-// VIDEO ARCHIVE
-// ======================================
+/* POST HISTORY ARCHIVE */
 
-const posts = [
-  {
-    type: "video",
-    title: "Neil Young",
-    artist: "Neil Young",
-    year: "1972",
-    url: "https://www.youtube.com/watch?v=An2a1_Do_fc"
-  },
-  {
-    type: "image",
-    title: "Mick Jagger",
-    artist: "Andy Warhol",
-    year: "1975",
-    image: "images/mick-jagger-warhol.jpg"
-  }
-];
+const container = document.getElementById("post-container");
+
+if (container && typeof posts !== "undefined") {
+
+  posts.forEach(post => {
+
+    const article = document.createElement("article");
+    article.className = "post";
+
+    // TITLE
+
+    const title = document.createElement("h2");
+    title.className = "post-title";
+    title.textContent = post.title;
+
+    article.appendChild(title);
+
+    // DATE
+
+    const date = document.createElement("p");
+    date.className = "post-date";
+    date.textContent = post.date;
+
+    article.appendChild(date);
 
 
-// ======================================
-// DISPLAY ARCHIVE
-// ======================================
+    // YOUTUBE VIDEO
 
-const archive = document.getElementById("archive");
+    if (post.type === "video") {
 
-if (archive) {
+      const video = document.createElement("iframe");
 
-  archive.innerHTML = stories.map(story => `
+      video.className = "post-video";
+      video.src = post.embed;
+      video.title = post.title;
+      video.loading = "lazy";
 
-    <article class="story">
+      video.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
 
-      <div class="video-frame">
+      video.allowFullscreen = true;
 
-        <iframe
-          src="https://www.youtube.com/embed/${story.videoId}"
-          title="${story.artist} - ${story.title}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+      article.appendChild(video);
+    }
 
-      </div>
 
-      <div class="date">
-        RECORDED ${story.date}
-      </div>
+    // PHOTOGRAPH
 
-      <h2>${story.artist} — ${story.title}</h2>
+    if (post.type === "photograph") {
 
-      <p class="description">
-        ${story.description}
-      </p>
+      const image = document.createElement("img");
 
-      <div class="video-details">
+      image.className = "post-image";
+      image.src = post.image;
+      image.alt = post.title;
+      image.loading = "lazy";
 
-        <div>
-          <span>ARTIST</span>
-          <p>${story.artist}</p>
-        </div>
+      image.onerror = function () {
+        console.error("Could not load image:", post.image);
+      };
 
-        <div>
-          <span>RECORDING DATE</span>
-          <p>${story.date}</p>
-        </div>
+      article.appendChild(image);
+    }
 
-        <div>
-          <span>LOCATION</span>
-          <p>${story.location}</p>
-          <p>${story.city}</p>
-        </div>
 
-        <div>
-          <span>ORIGINAL RELEASE</span>
-          <p>${story.releaseDate}</p>
-        </div>
+    // DESCRIPTION
 
-      </div>
+    if (post.description) {
 
-    </article>
+      const description = document.createElement("p");
 
-  `).join("");
+      description.className = "post-description";
+      description.textContent = post.description;
+
+      article.appendChild(description);
+    }
+
+
+    // ADD POST TO ARCHIVE
+
+    container.appendChild(article);
+
+  });
 
 }
