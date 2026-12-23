@@ -209,3 +209,32 @@ body {
     }
 
 }
+/* Post titles */
+.post-title,
+.post h2,
+.post h3 {
+    color: #000000;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* Post dates */
+.post-date,
+.post time,
+.post .date {
+    color: #000000;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Post descriptions and metadata */
+.post p,
+.post-meta {
+    color: #000000;
+    font-size: 18px;
+}
+
+/* Post links */
+.post a {
+    color: #000000;
+}
