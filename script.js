@@ -21,16 +21,20 @@ if (taglineElement) {
 // VIDEO ARCHIVE
 // ======================================
 
-const stories = [
+const posts = [
   {
-    title: "Old Man",
+    type: "video",
+    title: "Neil Young",
     artist: "Neil Young",
-    date: "February 23, 1971",
-    location: "BBC Radio Theatre",
-    city: "London, England",
-    releaseDate: "1972",
-    description: "A live performance of Old Man by Neil Young.",
-    videoId: "An2a1_Do_fc"
+    year: "1972",
+    url: "https://www.youtube.com/watch?v=An2a1_Do_fc"
+  },
+  {
+    type: "image",
+    title: "Mick Jagger",
+    artist: "Andy Warhol",
+    year: "1975",
+    image: "images/mick-jagger-warhol.jpg"
   }
 ];
 
