@@ -1,16 +1,275 @@
----
----
-
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Post-History — An independent digital archive of music, art, photography, film and culture." />
+    <title>POST-HISTORY</title>
+  </head>
+
+  <body>
+    <header class="banner">
+      <h1>POST-HISTORY</h1>
+    </header>
+
+    <div class="website-layout">
+
+      <aside class="sidebar">
+        <div class="sidebar-heading">ARCHIVE</div>
+
+        <nav class="archive">
+          <div class="archive-year">
+            <a href="#">2026</a>
+            <div class="archive-months">
+              <a href="#">December</a>
+              
+            </div>
+          </div>
+
+          <div class="archive-year">
+            
+          </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+          AN INDEPENDENT ARCHIVE
+        </div>
+      </aside>
+
+      <main class="main-content">
+
+        <div class="content-heading">
+          <span>RECENT ENTRIES</span>
+          <span>2026</span>
+        </div>
+<section class="post">
+  <article class="archive-entry">
+    <h2>Neil Young — Old Man</h2>
+
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube.com/embed/An2a1_Do_fc"
+        title="Neil Young - Old Man, Live at BBC"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+   <div class="entry-info">
+    <span class="entry-date">February 1971</span>
+    <span class="entry-location">BBC Radio Theatre</span>
+</div>
+  </article>
+</section>
+      </main>
+
+    </div>
+
+    <footer>
+      <span>© 2026</span>
+      <a href="/">WWW.POST-HISTORY.NET</a>
+      <a href="/about">ABOUT</a>
+    </footer>
+  </body>
 </html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #f8f8f6;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .banner {
+    height: 340px;
+    width: 100%;
+    background: #777;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("/earth-banner.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .banner h1 {
+    color: white;
+    font-family: Inter, Arial, sans-serif;
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 300;
+    letter-spacing: -3px;
+    margin: 0;
+  }
+
+  .website-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 65px;
+    max-width: 1400px;
+    margin: 65px auto;
+    padding: 0 55px;
+    min-height: 500px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 35px;
+    height: fit-content;
+  }
+
+  .sidebar-heading,
+  .content-heading {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .archive {
+    margin-top: 25px;
+  }
+
+  .archive-year {
+    margin-bottom: 25px;
+  }
+
+  .archive a {
+    display: block;
+    color: #111;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .archive-months {
+    padding: 15px 0 0 15px;
+  }
+
+  .archive-months a {
+    color: #777;
+    font-size: 13px;
+  }
+
+  .archive a:hover,
+  footer a:hover {
+    opacity: 0.5;
+  }
+
+  .sidebar-bottom {
+    margin-top: 70px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #888;
+  }
+
+  .main-content {
+    min-width: 0;
+  }
+
+  .content-heading {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .post {
+    padding-top: 35px;
+  }
+
+.archive-entry {
+  margin-bottom: 65px;
+}
+
+.entry-date {
+    font-size: 18px;
+    color: #000;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.archive-entry h2 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin: 0 0 22px;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.entry-credit {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #777;
+  margin-top: 12px;
+}
+
+  footer {
+    border-top: 1px solid #ccc;
+    padding: 25px 55px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  footer a {
+    color: #111;
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px) {
+    .banner {
+      height: 220px;
+    }
+
+    .website-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 0 22px;
+      margin: 35px auto;
+    }
+
+    .sidebar {
+      position: static;
+    }
+
+    footer {
+      padding: 22px;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+  }
+
+.entry-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 15px;
+    color: #000;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.entry-date,
+.entry-location {
+    color: #000;
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+}
+</style>
