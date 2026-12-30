@@ -1,0 +1,312 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="About Post-History, an independent digital archive of music, art, photography, film and culture." />
+    <title>ABOUT — POST-HISTORY</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+
+    <!-- CLICKABLE BANNER -->
+    <a href="/" class="banner-link" aria-label="Return to homepage">
+      <header class="banner"></header>
+    </a>
+
+    <!-- ABOUT CONTENT -->
+    <main class="about-container">
+
+      <div class="about-heading">
+        ABOUT
+      </div>
+
+      <div class="about-content">
+
+        <h1>Post-History</h1>
+
+        <div class="typing-area">
+
+          <p class="typing-paragraph">
+            <span id="typing-text-1"></span>
+          </p>
+
+          <p class="typing-paragraph">
+            <span id="typing-text-2"></span>
+          </p>
+
+          <p class="typing-paragraph">
+            <span id="typing-text-3"></span>
+          </p>
+
+          <span class="cursor" id="typing-cursor">|</span>
+
+        </div>
+
+      </div>
+
+      <!-- RETURN LINK -->
+      <div class="back-link">
+        <a href="/">← RETURN TO ARCHIVE</a>
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <span>© 2026</span>
+      <a href="/">WWW.POST-HISTORY.NET</a>
+      <a href="/about">ABOUT</a>
+    </footer>
+
+  </body>
+</html>
+
+<style>
+
+  /* GENERAL SETTINGS */
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #f8f8f6;
+    color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  /* BANNER */
+
+  .banner-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+  }
+
+  .banner {
+    height: 340px;
+    width: 100%;
+    background-color: #777;
+    background-image: url("/post_history_banner.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .banner-link:hover {
+    opacity: 0.95;
+  }
+
+  /* ABOUT PAGE */
+
+  .about-container {
+    max-width: 1400px;
+    min-height: 500px;
+    margin: 65px auto;
+    padding: 0 55px;
+  }
+
+  .about-heading {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .about-content {
+    max-width: 750px;
+    margin: 85px auto 100px;
+  }
+
+  .about-content h1 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #000000;
+    margin-bottom: 35px;
+  }
+
+  /* COMPUTER TYPING EFFECT */
+
+  .typing-area {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 22px;
+    line-height: 2;
+    color: #000000;
+    font-weight: 400;
+  }
+
+  .typing-paragraph {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: #000000;
+    margin: 0 0 30px;
+    min-height: 1em;
+  }
+
+  /* BLINKING COMPUTER CURSOR */
+
+  .cursor {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 22px;
+    color: #000000;
+    animation: blink 0.8s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* RETURN LINK */
+
+  .back-link {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  .back-link a {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #000000;
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    opacity: 0.5;
+  }
+
+  /* FOOTER */
+
+  footer {
+    border-top: 1px solid #ccc;
+    padding: 25px 55px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  footer a {
+    color: #000000;
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    opacity: 0.5;
+  }
+
+  /* MOBILE RESPONSIVENESS */
+
+  @media (max-width: 700px) {
+
+    .banner {
+      height: 220px;
+    }
+
+    .about-container {
+      padding: 0 22px;
+      margin: 40px auto;
+    }
+
+    .about-content {
+      margin: 55px auto 70px;
+    }
+
+    .about-content h1 {
+      font-size: 27px;
+    }
+
+    .typing-area {
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .typing-paragraph {
+      margin-bottom: 25px;
+    }
+
+    .cursor {
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 22px;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+  }
+
+</style>
+
+<script>
+
+  // ABOUT PAGE COMPUTER TYPING EFFECT
+
+  const paragraphs = [
+    {
+      element: "typing-text-1",
+      text: "Post-History is an independent digital archive documenting music, art, photography, film and culture."
+    },
+    {
+      element: "typing-text-2",
+      text: "Created as a personal project, the archive brings together cultural moments, imagery and works that continue to hold significance beyond their original time."
+    },
+    {
+      element: "typing-text-3",
+      text: "A collection of things worth remembering."
+    }
+  ];
+
+  const cursor = document.getElementById("typing-cursor");
+
+  let paragraphIndex = 0;
+  let characterIndex = 0;
+
+  function typeText() {
+
+    if (paragraphIndex >= paragraphs.length) {
+      if (cursor) {
+        cursor.style.display = "none";
+      }
+      return;
+    }
+
+    const currentParagraph = paragraphs[paragraphIndex];
+
+    const element = document.getElementById(currentParagraph.element);
+
+    if (element) {
+
+      element.textContent += currentParagraph.text.charAt(characterIndex);
+
+      characterIndex++;
+
+      if (characterIndex >= currentParagraph.text.length) {
+
+        paragraphIndex++;
+        characterIndex = 0;
+
+        setTimeout(typeText, 500);
+
+      } else {
+
+        setTimeout(typeText, 40);
+
+      }
+
+    }
+  }
+
+  typeText();
+
+</script>
