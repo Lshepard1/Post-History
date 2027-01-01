@@ -20,7 +20,7 @@ const taglines = [
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet" />
   </head>
 
   <body>
@@ -181,7 +181,7 @@ const taglines = [
 
   body {
     margin: 0;
-    background: #f8f8f6;
+    background: #E5DCCF;
     color: #111;
     font-family: Arial, Helvetica, sans-serif;
   }
@@ -215,6 +215,7 @@ const taglines = [
   .tagline {
     font-family: "IBM Plex Mono", monospace;
     font-size: 23px;
+    font-weight: 700;
     color: #000;
     margin: 0 auto;
     line-height: 1.5;
@@ -256,7 +257,7 @@ const taglines = [
     letter-spacing: 1.5px;
     font-weight: 600;
     padding-bottom: 16px;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid #bdb3a6;
   }
 
   .archive {
@@ -293,7 +294,7 @@ const taglines = [
     margin-top: 70px;
     font-size: 9px;
     letter-spacing: 1px;
-    color: #888;
+    color: #777;
   }
 
   .main-content {
@@ -349,11 +350,12 @@ const taglines = [
   }
 
   footer {
-    border-top: 1px solid #ccc;
-    padding: 25px 55px;
+    border-top: 1px solid #bdb3a6;
+    padding: 28px 55px;
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    align-items: center;
+    font-size: 15px;
     letter-spacing: 1px;
   }
 
@@ -363,7 +365,9 @@ const taglines = [
   }
 
   @media (max-width: 700px) {
-    .banner { height: 220px; }
+    .banner {
+      height: 220px;
+    }
 
     .tagline {
       font-size: 17px;
@@ -398,6 +402,7 @@ const taglines = [
       padding: 22px;
       gap: 15px;
       flex-wrap: wrap;
+      font-size: 12px;
     }
   }
 </style>
