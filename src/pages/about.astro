@@ -2,7 +2,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="About Post-History, an independent digital archive of music, art, photography, film and culture." />
+    <meta name="description" content="An independent archive of music, art, photography and film." />
     <title>ABOUT — POST-HISTORY</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,12 +12,10 @@
 
   <body>
 
-    <!-- CLICKABLE BANNER -->
     <a href="/" class="banner-link" aria-label="Return to homepage">
       <header class="banner"></header>
     </a>
 
-    <!-- ABOUT CONTENT -->
     <main class="about-container">
 
       <div class="about-heading">
@@ -26,20 +24,10 @@
 
       <div class="about-content">
 
-        <h1>Post-History</h1>
-
         <div class="typing-area">
 
           <p class="typing-paragraph">
             <span id="typing-text-1"></span>
-          </p>
-
-          <p class="typing-paragraph">
-            <span id="typing-text-2"></span>
-          </p>
-
-          <p class="typing-paragraph">
-            <span id="typing-text-3"></span>
           </p>
 
           <span class="cursor" id="typing-cursor">|</span>
@@ -48,14 +36,12 @@
 
       </div>
 
-      <!-- RETURN LINK -->
       <div class="back-link">
         <a href="/">← RETURN TO ARCHIVE</a>
       </div>
 
     </main>
 
-    <!-- FOOTER -->
     <footer>
       <span>© 2026</span>
       <a href="/">WWW.POST-HISTORY.NET</a>
@@ -66,8 +52,6 @@
 </html>
 
 <style>
-
-  /* GENERAL SETTINGS */
 
   * {
     box-sizing: border-box;
@@ -120,18 +104,10 @@
 
   .about-content {
     max-width: 750px;
-    margin: 85px auto 100px;
+    margin: 30px auto 100px;
   }
 
-  .about-content h1 {
-    font-family: Georgia, serif;
-    font-size: 32px;
-    font-weight: 400;
-    color: #000000;
-    margin-bottom: 35px;
-  }
-
-  /* COMPUTER TYPING EFFECT */
+  /* TYPING EFFECT */
 
   .typing-area {
     font-family: "IBM Plex Mono", monospace;
@@ -146,11 +122,11 @@
     font-size: inherit;
     line-height: inherit;
     color: #000000;
-    margin: 0 0 30px;
+    margin: 0;
     min-height: 1em;
   }
 
-  /* BLINKING COMPUTER CURSOR */
+  /* BLINKING CURSOR */
 
   .cursor {
     display: inline-block;
@@ -204,7 +180,7 @@
     opacity: 0.5;
   }
 
-  /* MOBILE RESPONSIVENESS */
+  /* MOBILE */
 
   @media (max-width: 700px) {
 
@@ -218,20 +194,12 @@
     }
 
     .about-content {
-      margin: 55px auto 70px;
-    }
-
-    .about-content h1 {
-      font-size: 27px;
+      margin: 30px auto 70px;
     }
 
     .typing-area {
       font-size: 18px;
       line-height: 1.9;
-    }
-
-    .typing-paragraph {
-      margin-bottom: 25px;
     }
 
     .cursor {
@@ -250,61 +218,26 @@
 
 <script>
 
-  // ABOUT PAGE COMPUTER TYPING EFFECT
+  // ABOUT PAGE TYPING EFFECT
 
-  const paragraphs = [
-    {
-      element: "typing-text-1",
-      text: "Post-History is an independent digital archive documenting music, art, photography, film and culture."
-    },
-    {
-      element: "typing-text-2",
-      text: "Created as a personal project, the archive brings together cultural moments, imagery and works that continue to hold significance beyond their original time."
-    },
-    {
-      element: "typing-text-3",
-      text: "A collection of things worth remembering."
-    }
-  ];
+  const text = "An independent archive of music, art, photography and film. A collection of things worth remembering.";
 
+  const element = document.getElementById("typing-text-1");
   const cursor = document.getElementById("typing-cursor");
 
-  let paragraphIndex = 0;
   let characterIndex = 0;
 
   function typeText() {
 
-    if (paragraphIndex >= paragraphs.length) {
-      if (cursor) {
-        cursor.style.display = "none";
-      }
+    if (!element || characterIndex >= text.length) {
+      if (cursor) cursor.style.display = "none";
       return;
     }
 
-    const currentParagraph = paragraphs[paragraphIndex];
+    element.textContent += text.charAt(characterIndex);
+    characterIndex++;
 
-    const element = document.getElementById(currentParagraph.element);
-
-    if (element) {
-
-      element.textContent += currentParagraph.text.charAt(characterIndex);
-
-      characterIndex++;
-
-      if (characterIndex >= currentParagraph.text.length) {
-
-        paragraphIndex++;
-        characterIndex = 0;
-
-        setTimeout(typeText, 500);
-
-      } else {
-
-        setTimeout(typeText, 40);
-
-      }
-
-    }
+    setTimeout(typeText, 40);
   }
 
   typeText();
